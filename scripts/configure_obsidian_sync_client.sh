@@ -94,6 +94,17 @@ ensureCommandDependencies() {
   fi
 }
 
+# 功能说明：确认同步客户端仓库配置已经从占位符改成真实仓库地址。
+# 参数含义：无。
+# 返回值类型及含义：无；仍使用 xxx 占位符时退出脚本。
+ensureSyncClientConfigIsCustomized() {
+  if [[ "$GITHUB_REPOSITORY_SLUG" == xxx/* ]] || [[ "$GITHUB_REPOSITORY_URL" == *"github.com/xxx/"* ]]; then
+    printf '错误：当前仍使用占位仓库配置：%s\n' "$GITHUB_REPOSITORY_URL" >&2
+    printf '请先编辑 config/obsidian_sync_client.env，把 xxx 替换为自己的 GitHub 用户名或组织名。\n' >&2
+    exit 1
+  fi
+}
+
 # 功能说明：确认 GitHub CLI 已登录并能访问目标私有仓库。
 # 参数含义：无。
 # 返回值类型及含义：无；权限不足时退出脚本并提示登录方式。
@@ -254,6 +265,7 @@ openObsidianVault() {
 runMain() {
   parseCommandArguments "$@"
   ensureCommandDependencies
+  ensureSyncClientConfigIsCustomized
   ensureGithubRepositoryAccess
   cloneOrReuseVaultRepository "$TARGET_VAULT_PATH"
   ensureObsidianGitPluginExists "$TARGET_VAULT_PATH"

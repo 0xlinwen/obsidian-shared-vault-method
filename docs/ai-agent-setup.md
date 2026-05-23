@@ -22,7 +22,8 @@
 
 ```text
 请把这台设备配置成 Obsidian GitHub 同步客户端。
-目标私有仓库是：https://github.com/0xlinwen/obsidian-vault
+目标私有仓库是：https://github.com/xxx/obsidian-vault
+请先把 xxx 替换为用户自己的 GitHub 用户名或组织名。
 请使用当前方法仓库中的 scripts/configure_obsidian_sync_client.sh。
 不要创建新的 GitHub 仓库，不要覆盖远端仓库。
 如果本地目标目录已经存在，请先检查是否为目标 Git 仓库，不要删除或覆盖。

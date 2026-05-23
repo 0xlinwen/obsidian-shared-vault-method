@@ -7,8 +7,10 @@
 同时，本仓库也内置了一套指定私有仓库的同步客户端配置方法，用于把新设备接入：
 
 ```text
-https://github.com/0xlinwen/obsidian-vault
+https://github.com/xxx/obsidian-vault
 ```
+
+使用前请把 `xxx` 替换成自己的 GitHub 用户名或组织名。
 
 ## 适用场景
 
@@ -38,7 +40,7 @@ bash scripts/create_shared_vault.sh ~/Documents/shared-obsidian-vault --init-git
 
 ## 配置私有 vault 同步客户端
 
-把当前设备配置为 `0xlinwen/obsidian-vault` 的 Obsidian GitHub 同步客户端：
+把当前设备配置为 `xxx/obsidian-vault` 的 Obsidian GitHub 同步客户端：
 
 ```bash
 bash scripts/configure_obsidian_sync_client.sh
@@ -46,7 +48,7 @@ bash scripts/configure_obsidian_sync_client.sh
 
 脚本会使用内置配置：
 
-- 私有仓库：`https://github.com/0xlinwen/obsidian-vault.git`
+- 私有仓库：`https://github.com/xxx/obsidian-vault.git`
 - 默认路径：`~/Documents/obsidian-vault`
 - 插件：`obsidian-git`
 - 自动保存间隔：`5`
@@ -58,6 +60,8 @@ bash scripts/configure_obsidian_sync_client.sh
 - 禁用 push：`false`
 
 完整步骤见 [docs/obsidian-github-sync-client.md](docs/obsidian-github-sync-client.md)。
+
+注意：如果仍然保留 `xxx` 占位符，脚本会停止并提示先修改 `config/obsidian_sync_client.env`。
 
 ## 给 AI 使用
 
@@ -93,4 +97,4 @@ bash scripts/configure_obsidian_sync_client.sh
 - Obsidian 工作区状态、插件数据、缓存和本机配置。
 - 任何账号令牌、密码或私密协作凭证。
 
-注意：本仓库按你的要求内置了私有仓库地址 `https://github.com/0xlinwen/obsidian-vault.git`，但不包含访问令牌。访问私有仓库仍然需要通过 GitHub CLI 登录并具备权限。
+注意：本仓库按你的要求内置了占位私有仓库地址 `https://github.com/xxx/obsidian-vault.git`，但不包含访问令牌。使用者需要先把 `xxx` 改成自己的 GitHub 用户名或组织名，并通过 GitHub CLI 登录获得仓库权限。

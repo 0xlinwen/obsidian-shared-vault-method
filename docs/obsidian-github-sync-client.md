@@ -4,17 +4,20 @@
 
 ## 目标
 
-把当前设备配置为 `https://github.com/0xlinwen/obsidian-vault` 的 Obsidian Git 同步客户端。
+把当前设备配置为 `https://github.com/xxx/obsidian-vault` 的 Obsidian Git 同步客户端。
 
 本方法不会创建新的 GitHub 仓库，不会覆盖远端仓库，也不会删除本地已有目录。
+
+使用前请把所有 `xxx` 替换成自己的 GitHub 用户名或组织名。
 
 ## 内置配置
 
 仓库地址和默认本地路径集中在 `config/obsidian_sync_client.env`：
 
 ```bash
-GITHUB_REPOSITORY_SLUG="0xlinwen/obsidian-vault"
-GITHUB_REPOSITORY_URL="https://github.com/0xlinwen/obsidian-vault.git"
+# 使用前请把 xxx 替换为自己的 GitHub 用户名或组织名。
+GITHUB_REPOSITORY_SLUG="xxx/obsidian-vault"
+GITHUB_REPOSITORY_URL="https://github.com/xxx/obsidian-vault.git"
 DEFAULT_VAULT_PATH="${HOME}/Documents/obsidian-vault"
 OBSIDIAN_PLUGIN_ID="obsidian-git"
 ```
@@ -41,6 +44,8 @@ Obsidian Git 同步参数集中在 `config/obsidian_git_settings.json`：
 bash scripts/configure_obsidian_sync_client.sh
 ```
 
+如果还没有替换 `xxx`，脚本会停止并提示先修改 `config/obsidian_sync_client.env`。
+
 默认会把私有 vault clone 到：
 
 ```bash
@@ -65,14 +70,15 @@ bash scripts/configure_obsidian_sync_client.sh --skip-open
 
 1. 确认已安装 Git。
 2. 确认已安装 GitHub CLI。
-3. 使用 `gh repo view 0xlinwen/obsidian-vault` 检查私有仓库访问权限。
-4. 如果目标目录不存在，则 clone 私有仓库。
-5. 如果目标目录已存在，则检查是否为目标仓库，不会删除或覆盖。
-6. 确认 `.obsidian/plugins/obsidian-git/` 插件目录存在。
-7. 确认并启用 `.obsidian/community-plugins.json` 中的 `obsidian-git`。
-8. 写入 `.obsidian/plugins/obsidian-git/data.json` 中的同步配置。
-9. 输出 `git status`、`git remote -v`、`git branch -vv`。
-10. 使用 Obsidian 打开本地 vault。
+3. 检查 `config/obsidian_sync_client.env` 是否已经替换 `xxx` 占位符。
+4. 使用替换后的仓库标识检查私有仓库访问权限，例如 `gh repo view xxx/obsidian-vault`。
+5. 如果目标目录不存在，则 clone 私有仓库。
+6. 如果目标目录已存在，则检查是否为目标仓库，不会删除或覆盖。
+7. 确认 `.obsidian/plugins/obsidian-git/` 插件目录存在。
+8. 确认并启用 `.obsidian/community-plugins.json` 中的 `obsidian-git`。
+9. 写入 `.obsidian/plugins/obsidian-git/data.json` 中的同步配置。
+10. 输出 `git status`、`git remote -v`、`git branch -vv`。
+11. 使用 Obsidian 打开本地 vault。
 
 ## 权限不足时
 
@@ -85,7 +91,7 @@ gh auth login
 登录账号需要能访问私有仓库：
 
 ```text
-0xlinwen/obsidian-vault
+xxx/obsidian-vault
 ```
 
 ## 已有目录保护
@@ -97,7 +103,7 @@ gh auth login
 如果目标目录是 Git 仓库但 `origin` 不是：
 
 ```text
-https://github.com/0xlinwen/obsidian-vault.git
+https://github.com/xxx/obsidian-vault.git
 ```
 
 脚本也会停止，避免把错误目录当成目标 vault。

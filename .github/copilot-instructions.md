@@ -4,7 +4,7 @@
 
 这个仓库是一个“Obsidian 共享库创建方法”仓库，不是用户的 Obsidian 笔记库。
 
-仓库同时包含一个指定私有仓库同步客户端配置方法，目标是 `https://github.com/0xlinwen/obsidian-vault.git`。这个 URL 是内置配置，不包含访问令牌。
+仓库同时包含一个指定私有仓库同步客户端配置方法，目标是 `https://github.com/xxx/obsidian-vault.git`。这个 URL 是占位配置，不包含访问令牌。
 
 AI 修改本仓库时必须遵守：
 
