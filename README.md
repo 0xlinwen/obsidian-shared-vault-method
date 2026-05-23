@@ -4,6 +4,12 @@
 
 这个仓库只分享“创建 Obsidian 共享库的方法”。它不读取、不复制、不提交你本地的 `Obsidian Vault` 或其他私人文件。
 
+同时，本仓库也内置了一套指定私有仓库的同步客户端配置方法，用于把新设备接入：
+
+```text
+https://github.com/0xlinwen/obsidian-vault
+```
+
 ## 适用场景
 
 - 想公开分享一套 Obsidian 共享库搭建方法。
@@ -30,6 +36,29 @@ bash scripts/create_shared_vault.sh ~/Documents/shared-obsidian-vault --init-git
 
 完整步骤见 [docs/obsidian-shared-vault-guide.md](docs/obsidian-shared-vault-guide.md)。
 
+## 配置私有 vault 同步客户端
+
+把当前设备配置为 `0xlinwen/obsidian-vault` 的 Obsidian GitHub 同步客户端：
+
+```bash
+bash scripts/configure_obsidian_sync_client.sh
+```
+
+脚本会使用内置配置：
+
+- 私有仓库：`https://github.com/0xlinwen/obsidian-vault.git`
+- 默认路径：`~/Documents/obsidian-vault`
+- 插件：`obsidian-git`
+- 自动保存间隔：`5`
+- 自动拉取间隔：`5`
+- 启动自动拉取：`true`
+- 仅提交 staged 文件：`false`
+- push 前先 pull：`true`
+- 文件变化后自动备份：`true`
+- 禁用 push：`false`
+
+完整步骤见 [docs/obsidian-github-sync-client.md](docs/obsidian-github-sync-client.md)。
+
 ## 给 AI 使用
 
 本仓库已经包含 AI 代理配置：
@@ -44,7 +73,12 @@ bash scripts/create_shared_vault.sh ~/Documents/shared-obsidian-vault --init-git
 
 - `docs/obsidian-shared-vault-guide.md`：完整共享库创建方法。
 - `docs/ai-agent-setup.md`：AI 代理配置和推荐提示词。
+- `docs/obsidian-github-sync-client.md`：指定私有 vault 的同步客户端配置方法。
+- `config/obsidian_sync_client.env`：私有仓库地址和默认本地路径。
+- `config/obsidian_git_settings.json`：Obsidian Git 同步配置。
 - `scripts/create_shared_vault.sh`：安全初始化空白共享库的脚本。
+- `scripts/configure_obsidian_sync_client.sh`：配置当前设备为私有 vault 同步客户端的脚本。
+- `scripts/apply_obsidian_git_settings.mjs`：写入 Obsidian Git JSON 配置的工具脚本。
 - `templates/README.md`：共享库结构模板说明。
 - `AGENTS.md`：AI 代理协作说明。
 - `.github/copilot-instructions.md`：Copilot 仓库说明。
@@ -57,4 +91,6 @@ bash scripts/create_shared_vault.sh ~/Documents/shared-obsidian-vault --init-git
 - 你的本地 Obsidian 笔记。
 - 你的附件、图片、PDF、录音或导出文件。
 - Obsidian 工作区状态、插件数据、缓存和本机配置。
-- 任何远程仓库地址、账号令牌或私密协作信息。
+- 任何账号令牌、密码或私密协作凭证。
+
+注意：本仓库按你的要求内置了私有仓库地址 `https://github.com/0xlinwen/obsidian-vault.git`，但不包含访问令牌。访问私有仓库仍然需要通过 GitHub CLI 登录并具备权限。
