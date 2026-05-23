@@ -30,11 +30,24 @@ bash scripts/create_shared_vault.sh ~/Documents/shared-obsidian-vault --init-git
 
 完整步骤见 [docs/obsidian-shared-vault-guide.md](docs/obsidian-shared-vault-guide.md)。
 
+## 给 AI 使用
+
+本仓库已经包含 AI 代理配置：
+
+- `AGENTS.md`：给 Codex、Claude Code、Cursor 等 AI 代理的安全边界。
+- `.github/copilot-instructions.md`：给 GitHub Copilot 的仓库上下文。
+- `docs/ai-agent-setup.md`：可复制给 ChatGPT 或其他 AI 的提示词。
+
+给 AI 的核心要求是：只维护这个方法仓库，不读取、不复制、不提交你的本地 Obsidian 笔记库。
+
 ## 仓库内容
 
 - `docs/obsidian-shared-vault-guide.md`：完整共享库创建方法。
+- `docs/ai-agent-setup.md`：AI 代理配置和推荐提示词。
 - `scripts/create_shared_vault.sh`：安全初始化空白共享库的脚本。
 - `templates/README.md`：共享库结构模板说明。
+- `AGENTS.md`：AI 代理协作说明。
+- `.github/copilot-instructions.md`：Copilot 仓库说明。
 - `.gitignore`：防止本方法仓库误收集本地生成文件。
 
 ## 隐私边界
