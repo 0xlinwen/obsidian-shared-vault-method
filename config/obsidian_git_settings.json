@@ -1,9 +1,0 @@
-{
-  "autoSaveInterval": 5,
-  "autoPullInterval": 5,
-  "autoPullOnBoot": true,
-  "autoCommitOnlyStaged": false,
-  "pullBeforePush": true,
-  "autoBackupAfterFileChange": true,
-  "disablePush": false
-}
